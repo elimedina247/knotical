@@ -36,6 +36,13 @@ The same PlayMode shot also writes `shot_dusk.png` and `shot_night.png` by forci
 the network like the ocean and wind. `PlanarReflection` mirrors the main camera below sea
 level each frame; ocean levels sit on the built-in Water layer so the mirror skips them.
 
+The rig test bed is `Assets/Knotical/Rig/` (started 2026-11-27, replacing the gear-shift
+sailing in `Boat/`). `Knotical/Build Rig Lab` (`-executeMethod
+Knotical.Editor.RigLabBuilder.Build`) writes `Scenes/RigLab.unity`: a grey-box hull with a
+square sail and a boom sail, both set by hand. `Tests/PlayMode/RigLabTests` sails it on four
+courses, logs lines starting `Rig:` and writes `Logs/shot_rig_*.png`. Sail force and sail
+shape both come from the same angle to the wind in `RigSail`; keep it that way.
+
 Runtime code lives in the `Knotical` assembly (`Assets/Knotical/Knotical.asmdef`), editor
 tools in `Knotical.Editor`, tests in `Knotical.Tests` (EditMode) and `Knotical.PlayTests`.
 
